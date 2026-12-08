@@ -1,5 +1,9 @@
 # Change history for the Godot OpenXR loaders asset
 
+## 5.2.1
+
+- Improve detection for hybrid apps support (#557, #558)
+
 ## 5.2.0
 
 - Update `GodotPanelApp` implementation and manifest declaration to match version 4.6 of `GodotApp` (#552)
