@@ -199,18 +199,20 @@ class GodotOpenXRHybridAppInternal(godot: Godot?) : GodotPlugin(godot) {
 		 */
 		@JvmStatic
 		internal fun triggerAutoLaunchIfNeeded(activity: Activity?) {
-			if (activity == null) {
+			if (activity !is GodotHost) {
+				return
+			}
+
+			if (activity.godot?.isProjectManagerHint() == true || activity.godot?.isEditorHint() == true) {
+				return
+			}
+
+			if (activity.godot?.hasFeature(HYBRID_APP_FEATURE) != true) {
 				return
 			}
 
 			if (!isHybridAppEnabled()) {
 				return
-			}
-
-			if (activity is GodotHost) {
-				if (activity.godot?.isProjectManagerHint() == true || activity.godot?.isEditorHint() == true) {
-					return
-				}
 			}
 
 			// If the application explicitly switch to this activity, abort.
