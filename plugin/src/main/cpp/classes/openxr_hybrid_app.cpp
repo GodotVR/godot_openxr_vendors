@@ -54,7 +54,8 @@ void OpenXRHybridApp::_bind_methods() {
 }
 
 bool OpenXRHybridApp::is_hybrid_app_enabled() const {
-	return ProjectSettings::get_singleton()->get_setting_with_override("xr/hybrid_app/enabled");
+	ProjectSettings *project_settings = ProjectSettings::get_singleton();
+	return project_settings->has_setting("xr/hybrid_app/enabled") && project_settings->get_setting_with_override("xr/hybrid_app/enabled");
 }
 
 bool OpenXRHybridApp::is_hybrid_app() const {

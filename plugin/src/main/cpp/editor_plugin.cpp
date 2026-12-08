@@ -332,17 +332,19 @@ void OpenXRVendorsEditorPlugin::open_export_dialog() {
 }
 
 PackedStringArray OpenXRVendorsEditorPlugin::_run_scene(const String &p_scene, const PackedStringArray &p_args) const {
+	ProjectSettings *project_settings = ProjectSettings::get_singleton();
+
 	PackedStringArray new_args = p_args;
 
 	// Only make changes if hybrid app setting is enabled and if xr mode is not set explicitly
-	if (ProjectSettings::get_singleton()->get_setting_with_override("xr/hybrid_app/enabled") && p_args.find("--xr-mode") == -1) {
+	if (project_settings->has_setting("xr/hybrid_app/enabled") && project_settings->get_setting_with_override("xr/hybrid_app/enabled") && p_args.find("--xr-mode") == -1) {
 		const PackedStringArray &override_arguments = debugger_plugin->get_override_arguments();
 
 		if (override_arguments.size() > 0) {
 			new_args.append_array(override_arguments);
 			debugger_plugin->clear_override_arguments();
 		} else {
-			OpenXRHybridApp::HybridLaunchMode hybrid_launch_mode = (OpenXRHybridApp::HybridLaunchMode)(int)ProjectSettings::get_singleton()->get_setting_with_override("xr/hybrid_app/launch_mode");
+			OpenXRHybridApp::HybridLaunchMode hybrid_launch_mode = (OpenXRHybridApp::HybridLaunchMode)(int)project_settings->get_setting_with_override("xr/hybrid_app/launch_mode");
 
 			if (hybrid_launch_mode == OpenXRHybridApp::HYBRID_LAUNCH_MODE_SPATIAL) {
 				new_args.push_back("--xr-mode");
